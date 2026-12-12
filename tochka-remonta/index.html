@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Точка Ремонта — ремонт смартфонов и ноутбуков</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+	.hero-grid {
+		background-image: radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+		background-size: 20px 20px;
+	}
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <!-- Логотип и статус -->
+      <div class="flex flex-col">
+        <a href="#" class="text-lg font-extrabold tracking-tight text-slate-900 leading-tight">
+          Точка<span class="text-blue-600">Ремонта</span>
+        </a>
+        <div class="flex items-center gap-1.5 text-xs text-slate-500 mt-0.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+          <span>Открыто сегодня до 20:00</span>
+        </div>
+      </div>
+
+      <!-- Кнопка звонка -->
+      <a href="tel:+79991234567"
+         class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+        <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+        </svg>
+        <span>Позвонить</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ПЕРВЫЙ ЭКРАН (HERO) -->
+    <section class="hero-grid pt-8 pb-10 sm:pt-14 sm:pb-14 border-b border-slate-200/60">
+      <div class="max-w-3xl mx-auto px-4">
+        <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 text-xs font-semibold px-3 py-1.5 rounded-full border border-blue-100 mb-4">
+          <span>Бесплатная диагностика за 15 минут</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+          Ремонт смартфонов и ноутбуков за&nbsp;1&nbsp;день с&nbsp;честной ценой до&nbsp;начала работ
+        </h1>
+
+        <p class="mt-3.5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+          Основные запчасти держим в наличии — не придётся ждать доставку неделями. Оплачиваете только после того, как сами проверите устройство.
+        </p>
+
+        <!-- Кнопка действия + рейтинг -->
+        <div class="mt-6">
+          <a href="#calculator"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-base font-semibold px-6 py-3.5 rounded-xl shadow-sm shadow-blue-600/20 transition">
+            <span>Рассчитать стоимость</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+            </svg>
+          </a>
+          <div class="mt-3 flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-sm text-slate-600">
+            <span class="text-amber-500 font-bold">★ 4.9</span>
+            <span>на Яндекс Картах и 2ГИС · 340+ отзывов</span>
+          </div>
+        </div>
+
+        <!-- Фото ремонта + бейдж -->
+        <div class="mt-7 relative overflow-hidden rounded-2xl aspect-[16/10] bg-slate-200 shadow-sm">
+          <img
+            src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=1200&q=80"
+            alt="Процесс ремонта электроники в мастерской"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 inline-flex items-center gap-2 bg-slate-900/70 backdrop-blur-md text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-xl border border-white/15">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Починили 1400+ устройств</span>
+          </div>
+        </div>
+
+        <!-- Строка брендов -->
+        <div class="mt-4 flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1 text-xs font-medium text-slate-400">
+          <span>Apple</span>
+          <span>·</span>
+          <span>Samsung</span>
+          <span>·</span>
+          <span>Xiaomi</span>
+          <span>·</span>
+          <span>MacBook</span>
+          <span>·</span>
+          <span>Asus</span>
+        </div>
+
+        <!-- 3 компактные карточки преимуществ -->
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="bg-[#F8FAFC] rounded-xl p-3 flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-semibold text-xs sm:text-sm text-slate-900 leading-tight">Гарантия до 6 мес.</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Талон на работу и детали</div>
+            </div>
+          </div>
+
+          <div class="bg-[#F8FAFC] rounded-xl p-3 flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-semibold text-xs sm:text-sm text-slate-900 leading-tight">Не удаляем данные</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Фото и чаты останутся на месте</div>
+            </div>
+          </div>
+
+          <div class="bg-[#F8FAFC] rounded-xl p-3 flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-semibold text-xs sm:text-sm text-slate-900 leading-tight">Ремонт при вас</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Экран или батарея от 30 мин</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАЛЬКУЛЯТОР -->
+    <section id="calculator" class="py-10 sm:py-14">
+      <div class="max-w-3xl mx-auto px-4">
+        <div class="mb-6">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            Рассчитайте стоимость ремонта
+          </h2>
+          <p class="mt-1.5 text-sm sm:text-base text-slate-600">
+            Выберите устройство и поломку — цена пересчитается сразу.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-8 shadow-sm">
+          <!-- Шаг 1: Тип устройства -->
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+              1. Что нужно починить?
+            </div>
+            <div id="device-tabs" class="grid grid-cols-3 gap-2 bg-slate-100 p-1.5 rounded-2xl">
+              <button type="button" data-device="phone"
+                class="device-btn py-2.5 px-3 rounded-xl text-sm font-semibold transition cursor-pointer">
+                Смартфон
+              </button>
+              <button type="button" data-device="laptop"
+                class="device-btn py-2.5 px-3 rounded-xl text-sm font-semibold transition cursor-pointer">
+                Ноутбук
+              </button>
+              <button type="button" data-device="tablet"
+                class="device-btn py-2.5 px-3 rounded-xl text-sm font-semibold transition cursor-pointer">
+                Планшет
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-7">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+              2. Что случилось? <span class="normal-case font-normal text-slate-400">(можно выбрать несколько)</span>
+            </div>
+            <div id="services-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            </div>
+          </div>
+
+          <div class="mt-7 pt-6 border-t border-slate-100">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+              3. Дополнительно
+            </div>
+            <div id="extras-list" class="flex flex-col gap-2.5">
+            </div>
+          </div>
+
+          <div class="mt-7 bg-slate-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs text-slate-400 font-medium">Ориентировочная стоимость</div>
+              <div id="total-price" class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">
+                Бесплатная диагностика
+              </div>
+              <div id="total-time" class="text-xs text-slate-300 mt-1">
+                Найдём причину за 15 минут
+              </div>
+            </div>
+
+            <button type="button" id="fix-price-btn"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white text-sm sm:text-base font-semibold px-6 py-3.5 rounded-xl transition cursor-pointer shrink-0">
+              <span>Зафиксировать цену</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-10 sm:py-14">
+      <div class="max-w-3xl mx-auto px-4">
+        <div class="mb-6">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            Как проходит ремонт
+          </h2>
+          <p class="mt-1.5 text-sm sm:text-base text-slate-600">
+            Никаких скрытых доплат — вы знаете точную сумму до того, как мастер возьмёт отвёртку.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 flex gap-4">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-sm flex items-center justify-center shrink-0">
+              1
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Заявка или визит</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Оставляете заявку на сайте или сразу приносите устройство в мастерскую.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 flex gap-4">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-sm flex items-center justify-center shrink-0">
+              2
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Диагностика за 15 минут</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Проверяем устройство, находим точную причину и называем финальную цену.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 flex gap-4">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-sm flex items-center justify-center shrink-0">
+              3
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Ремонт после согласия</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Приступаем к работе, только если вас устроила сумма. Если откажетесь — диагностика всё равно 0 ₽.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-5 flex gap-4">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-sm flex items-center justify-center shrink-0">
+              4
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Проверка и гарантия</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Тестируете устройство сами, оплачиваете и забираете гарантийный талон до 6 месяцев.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+	<!-- ОТЗЫВЫ КЛИЕНТОВ -->
+    <section id="reviews" class="py-10 sm:py-14">
+      <div class="max-w-3xl mx-auto px-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            Что говорят клиенты
+          </h2>
+          <div class="inline-flex items-center gap-1.5 self-start sm:self-auto bg-white border border-slate-200/80 rounded-full px-3 py-1.5 text-xs font-medium text-slate-600">
+            <span class="text-amber-500 font-bold">★ 4.9</span>
+            <span>· 340+ отзывов в 2ГИС и Яндексе</span>
+          </div>
+        </div>
+
+        <!-- Карточки отзывов -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <article class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-bold text-sm text-slate-900">Алексей М.</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">2 дня назад</div>
+                </div>
+                <span class="inline-flex items-center bg-emerald-50 text-emerald-700 text-[11px] font-semibold px-2 py-0.5 rounded-md shrink-0">
+                  2ГИС
+                </span>
+              </div>
+
+              <div class="mt-2.5 flex items-center gap-0.5 text-amber-400 text-xs" aria-label="Оценка 5 из 5">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+
+              <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                «Разбил экран утром, к обеду уже забрал телефон. Цену назвали сразу в калькуляторе, на месте ничего не накрутили. Face ID и True Tone работают».
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100">
+              <span class="inline-block bg-slate-100 text-slate-600 text-[11px] font-medium px-2.5 py-1 rounded-lg">
+                Замена дисплея iPhone 13
+              </span>
+            </div>
+          </article>
+
+          <article class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-bold text-sm text-slate-900">Марина К.</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">5 дней назад</div>
+                </div>
+                <span class="inline-flex items-center bg-red-50 text-red-700 text-[11px] font-semibold px-2 py-0.5 rounded-md shrink-0">
+                  Яндекс Карты
+                </span>
+              </div>
+
+              <div class="mt-2.5 flex items-center gap-0.5 text-amber-400 text-xs" aria-label="Оценка 5 из 5">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+
+              <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                «Ноутбук грелся и выключался. При мне открыли, показали пыль, за час всё почистили. Теперь работает тихо, все рабочие файлы на месте».
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100">
+              <span class="inline-block bg-slate-100 text-slate-600 text-[11px] font-medium px-2.5 py-1 rounded-lg">
+                Чистка и замена термопасты Asus
+              </span>
+            </div>
+          </article>
+
+          <article class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-bold text-sm text-slate-900">Дмитрий С.</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">неделю назад</div>
+                </div>
+                <span class="inline-flex items-center bg-emerald-50 text-emerald-700 text-[11px] font-semibold px-2 py-0.5 rounded-md shrink-0">
+                  2ГИС
+                </span>
+              </div>
+
+              <div class="mt-2.5 flex items-center gap-0.5 text-amber-400 text-xs" aria-label="Оценка 5 из 5">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+
+              <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                «Думал, придётся ждать запчасть неделю, но батарея оказалась в наличии. Поменяли за 35 минут, дали гарантийный талон на 6 месяцев».
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100">
+              <span class="inline-block bg-slate-100 text-slate-600 text-[11px] font-medium px-2.5 py-1 rounded-lg">
+                Замена аккумулятора Xiaomi
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Ссылка на все отзывы -->
+        <div class="mt-5 text-center sm:text-left">
+          <a href="https://2gis.ru/" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 transition">
+            <span>Все отзывы на 2ГИС →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ФОРМА ЗАЯВКИ И КОНТАКТЫ -->
+    <section id="order" class="py-10 sm:py-14">
+      <div class="max-w-3xl mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-5">
+        
+        <div class="md:col-span-7 bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-7 shadow-sm">
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            Записаться на ремонт
+          </h2>
+          <p class="mt-1 text-sm text-slate-600">
+            Перезвоним за 10 минут, уточним наличие запчасти и закрепим цену.
+          </p>
+
+          <form id="order-form" class="mt-5 space-y-4">
+            <div>
+              <label for="client-name" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                Ваше имя
+              </label>
+              <input type="text" id="client-name" required placeholder="Например, Алексей"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15 transition" />
+            </div>
+
+            <div>
+              <label for="client-phone" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                Телефон для связи
+              </label>
+              <input type="tel" id="client-phone" required placeholder="+7 (999) 123-45-67"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15 transition" />
+            </div>
+
+            <div>
+              <label for="order-details" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                Что ремонтируем и модель <span class="font-normal text-slate-400">(можно дописать)</span>
+              </label>
+              <textarea id="order-details" rows="3" placeholder="Например: iPhone 13, замена экрана"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15 transition resize-none"></textarea>
+            </div>
+
+            <button type="submit"
+              class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-semibold text-sm sm:text-base py-3.5 px-5 rounded-xl shadow-sm shadow-blue-600/20 transition cursor-pointer">
+              Отправить заявку
+            </button>
+          </form>
+
+          <div id="order-success" class="hidden mt-5 bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center">
+            <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Заявка принята!</h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Мастер уже видит ваш расчёт и перезвонит в течение 10 минут.
+            </p>
+            <button type="button" id="reset-form-btn"
+              class="mt-4 text-xs font-semibold text-emerald-700 hover:text-emerald-800 underline cursor-pointer">
+              Отправить ещё одну заявку
+            </button>
+          </div>
+        </div>
+
+        <!-- Карточка контактов -->
+        <div class="md:col-span-5 bg-slate-900 text-white rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-6">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Контакты</div>
+            <h3 class="text-xl font-extrabold mt-1">Ждём вас в мастерской</h3>
+
+            <div class="mt-5 space-y-4 text-sm">
+              <div>
+                <div class="text-xs text-slate-400">Адрес</div>
+                <div class="font-medium mt-0.5">пр. Ленина, 45, цокольный этаж</div>
+                <div class="text-xs text-slate-400 mt-0.5">Вход со стороны остановки, вывеска «Точка Ремонта»</div>
+              </div>
+
+              <div>
+                <div class="text-xs text-slate-400">График работы</div>
+                <div class="font-medium mt-0.5">Ежедневно с 10:00 до 20:00</div>
+              </div>
+
+              <div>
+                <div class="text-xs text-slate-400">Телефон</div>
+                <a href="tel:+79991234567" class="font-semibold text-base text-blue-400 hover:text-blue-300 transition inline-block mt-0.5">
+                  +7 (999) 123-45-67
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Кнопки карт -->
+          <div class="space-y-2.5">
+            <a href="https://2gis.ru/" target="_blank" rel="noopener"
+               class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+              <span>Открыть в 2ГИС</span>
+            </a>
+            <a href="https://yandex.ru/maps/" target="_blank" rel="noopener"
+               class="w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white text-sm font-semibold py-3 px-4 rounded-xl transition">
+              <span>Яндекс Карты</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="border-t border-slate-200/80 bg-white mt-8">
+    <div class="max-w-3xl mx-auto px-4 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <div class="font-bold text-slate-800 text-sm">Точка Ремонта © 2026</div>
+        <p class="mt-1 max-w-md leading-relaxed">
+          Расчёт в калькуляторе носит ориентировочный характер и не является публичной офертой. Точная стоимость фиксируется после бесплатной диагностики.
+        </p>
+      </div>
+      <a href="tel:+79991234567" class="font-semibold text-slate-800 hover:text-blue-600 transition whitespace-nowrap">
+        +7 (999) 123-45-67
+      </a>
+    </div>
+  </footer>
+  </main>
+
+	<script>
+    // Прайс-лист
+    const CATALOG = {
+      phone: {
+        label: 'Смартфон',
+        services: [
+          { id: 'screen',   name: 'Замена экрана',           price: 2900, mins: 45 },
+          { id: 'battery',  name: 'Замена аккумулятора',     price: 1600, mins: 30 },
+          { id: 'port',     name: 'Ремонт разъёма зарядки',  price: 1500, mins: 60 },
+          { id: 'speaker',  name: 'Чистка динамиков',        price: 700,  mins: 20 },
+          { id: 'water',    name: 'После попадания влаги',   price: 2200, mins: 180 },
+          { id: 'camera',   name: 'Замена стекла камеры',    price: 1200, mins: 40 }
+        ]
+      },
+      laptop: {
+        label: 'Ноутбук',
+        services: [
+          { id: 'clean',    name: 'Чистка от пыли и термопаста', price: 1800, mins: 60 },
+          { id: 'matrix',   name: 'Замена матрицы (экрана)',     price: 4500, mins: 90 },
+          { id: 'keyboard', name: 'Замена клавиатуры',           price: 2400, mins: 90 },
+          { id: 'windows',  name: 'Установка Windows и драйверов', price: 1500, mins: 60 },
+          { id: 'spill',    name: 'Ремонт после залития',        price: 3500, mins: 240 },
+          { id: 'ssd',      name: 'Установка SSD / апгрейд ОЗУ', price: 1000, mins: 30 }
+        ]
+      },
+      tablet: {
+        label: 'Планшет',
+        services: [
+          { id: 't_screen',  name: 'Замена стекла / дисплея', price: 3400, mins: 90 },
+          { id: 't_battery', name: 'Замена аккумулятора',     price: 2100, mins: 60 },
+          { id: 't_port',    name: 'Ремонт разъёма зарядки',  price: 1800, mins: 60 },
+          { id: 't_soft',    name: 'Прошивка / сброс ошибок', price: 1200, mins: 45 },
+          { id: 't_water',   name: 'После попадания влаги',   price: 2600, mins: 180 }
+        ]
+      }
+    };
+
+    const EXTRAS = [
+      { id: 'urgent',  name: 'Срочный ремонт за 2 часа',  hint: '+30% к стоимости работ', type: 'percent', value: 0.3, devices: ['phone', 'laptop', 'tablet'] },
+      { id: 'courier', name: 'Забрать и привезти курьером', hint: '+400 ₽ по городу',     type: 'fixed',   value: 400, devices: ['phone', 'laptop', 'tablet'] },
+      { id: 'glass',   name: 'Наклеить защитное стекло',  hint: '+500 ₽',                 type: 'fixed',   value: 500, devices: ['phone', 'tablet'] }
+    ];
+
+    // Состояние калькулятора
+    let currentDevice = 'phone';
+    const selectedServices = new Set();
+    const selectedExtras = new Set();
+
+    const deviceBtns = document.querySelectorAll('.device-btn');
+    const servicesList = document.getElementById('services-list');
+    const extrasList = document.getElementById('extras-list');
+    const totalPriceEl = document.getElementById('total-price');
+    const totalTimeEl = document.getElementById('total-time');
+    const fixPriceBtn = document.getElementById('fix-price-btn');
+
+    function formatRub(num) {
+      return num.toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function formatTime(mins, isUrgent) {
+      if (isUrgent) return 'В приоритете — сделаем до 2 часов';
+      if (mins <= 45) return `Примерное время: ~${mins} мин`;
+      if (mins <= 120) {
+        const hours = (mins / 60).toFixed(1).replace('.0', '');
+        return `Примерное время: ~${hours} ч`;
+      }
+      return 'Примерное время: в течение 1 дня';
+    }
+
+    function renderDeviceTabs() {
+      deviceBtns.forEach(btn => {
+        const isActive = btn.dataset.device === currentDevice;
+        btn.className = isActive
+          ? 'device-btn py-2.5 px-3 rounded-xl text-sm font-semibold transition cursor-pointer bg-white text-slate-900 shadow-sm'
+          : 'device-btn py-2.5 px-3 rounded-xl text-sm font-medium transition cursor-pointer text-slate-600 hover:text-slate-900';
+      });
+    }
+
+    function renderServices() {
+      const services = CATALOG[currentDevice].services;
+      servicesList.innerHTML = services.map(s => {
+        const checked = selectedServices.has(s.id);
+        return `
+          <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border transition cursor-pointer select-none ${
+            checked
+              ? 'border-blue-600 bg-blue-50/60 ring-1 ring-blue-600/20'
+              : 'border-slate-200 hover:border-slate-300 bg-white'
+          }">
+            <div class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" value="${s.id}" ${checked ? 'checked' : ''}
+                class="service-checkbox w-4 h-4 rounded accent-blue-600 shrink-0 cursor-pointer" />
+              <span class="text-sm font-medium text-slate-800 leading-snug">${s.name}</span>
+            </div>
+            <span class="text-xs font-semibold text-slate-500 whitespace-nowrap">от ${formatRub(s.price)}</span>
+          </label>
+        `;
+      }).join('');
+
+      servicesList.querySelectorAll('.service-checkbox').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) selectedServices.add(cb.value);
+          else selectedServices.delete(cb.value);
+          renderServices();
+          updateTotal();
+        });
+      });
+    }
+
+    function renderExtras() {
+      const availableExtras = EXTRAS.filter(e => e.devices.includes(currentDevice));
+      extrasList.innerHTML = availableExtras.map(e => {
+        const checked = selectedExtras.has(e.id);
+        return `
+          <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border transition cursor-pointer select-none ${
+            checked
+              ? 'border-blue-600 bg-blue-50/60'
+              : 'border-slate-200 hover:border-slate-300 bg-white'
+          }">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" value="${e.id}" ${checked ? 'checked' : ''}
+                class="extra-checkbox w-4 h-4 rounded accent-blue-600 shrink-0 cursor-pointer" />
+              <span class="text-sm font-medium text-slate-800">${e.name}</span>
+            </div>
+            <span class="text-xs font-semibold text-slate-500 whitespace-nowrap">${e.hint}</span>
+          </label>
+        `;
+      }).join('');
+
+      extrasList.querySelectorAll('.extra-checkbox').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) selectedExtras.add(cb.value);
+          else selectedExtras.delete(cb.value);
+          renderExtras();
+          updateTotal();
+        });
+      });
+    }
+
+    function getCalculation() {
+      const services = CATALOG[currentDevice].services.filter(s => selectedServices.has(s.id));
+      const extras = EXTRAS.filter(e => selectedExtras.has(e.id) && e.devices.includes(currentDevice));
+
+      let servicesSum = services.reduce((sum, s) => sum + s.price, 0);
+      let totalMins = services.reduce((sum, s) => sum + s.mins, 0);
+      let total = servicesSum;
+
+      const isUrgent = extras.some(e => e.id === 'urgent');
+      if (isUrgent && servicesSum > 0) {
+        total += Math.round(servicesSum * 0.3);
+      }
+
+      extras.forEach(e => {
+        if (e.type === 'fixed') total += e.value;
+      });
+
+      return { services, extras, total, totalMins, isUrgent };
+    }
+
+    function updateTotal() {
+      const { services, extras, total, totalMins, isUrgent } = getCalculation();
+
+      if (services.length === 0 && extras.length === 0) {
+        totalPriceEl.textContent = 'Бесплатная диагностика';
+        totalTimeEl.textContent = 'Найдём причину за 15 минут';
+      } else {
+        totalPriceEl.textContent = `от ${formatRub(total)}`;
+        totalTimeEl.textContent = services.length > 0
+          ? formatTime(totalMins, isUrgent)
+          : 'Выберите поломку или запишитесь на диагностику';
+      }
+    }
+
+    // Формирует текст для автоподстановки в форму заявки
+    function buildSummaryText() {
+      const { services, extras, total } = getCalculation();
+      const deviceName = CATALOG[currentDevice].label;
+
+      if (services.length === 0 && extras.length === 0) {
+        return `${deviceName}: нужна бесплатная диагностика`;
+      }
+
+      const parts = [
+        ...services.map(s => s.name),
+        ...extras.map(e => e.name)
+      ];
+      return `${deviceName}: ${parts.join(', ')} (расчёт от ${formatRub(total)})`;
+    }
+
+    // Переключение устройств
+    deviceBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (currentDevice === btn.dataset.device) return;
+        currentDevice = btn.dataset.device;
+        selectedServices.clear();
+        // Сбрасываем защитное стекло
+        if (currentDevice === 'laptop') selectedExtras.delete('glass');
+        renderDeviceTabs();
+        renderServices();
+        renderExtras();
+        updateTotal();
+      });
+    });
+
+    // Кнопка «Зафиксировать цену» — передаст расчёт в форму
+    fixPriceBtn.addEventListener('click', () => {
+      const summaryField = document.getElementById('order-details');
+      if (summaryField) {
+        summaryField.value = buildSummaryText();
+      }
+      const orderSection = document.getElementById('order');
+      if (orderSection) {
+        orderSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    renderDeviceTabs();
+    renderServices();
+    renderExtras();
+    updateTotal();
+	
+	// Имитация отправки формы
+    const orderForm = document.getElementById('order-form');
+    const orderSuccess = document.getElementById('order-success');
+    const resetFormBtn = document.getElementById('reset-form-btn');
+
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      orderForm.classList.add('hidden');
+      orderSuccess.classList.remove('hidden');
+    });
+
+    resetFormBtn.addEventListener('click', () => {
+      orderForm.reset();
+      orderSuccess.classList.add('hidden');
+      orderForm.classList.remove('hidden');
+    });
+	
+  </script>
+
+
+</body>
+</html>
