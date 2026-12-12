@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Степан Гартман — Разработка сайтов и веб-инструментов для бизнеса</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #111115;
+    }
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: var(--bg);
+      color: #F4F4F5;
+      overflow-x: hidden;
+    }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    /* Анимированный градиентный текст */
+    .text-gradient {
+      background: linear-gradient(120deg, #FFFFFF 0%, #A5B4FC 45%, #34D399 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 6s linear infinite;
+    }
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    /* Spotlight-эффект на карточках */
+    .spotlight-card {
+      position: relative;
+      background: rgba(17, 17, 21, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.3s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(99, 102, 241, 0.14),
+        transparent 45%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+    .spotlight-card:hover { border-color: rgba(255, 255, 255, 0.18); }
+
+    /* Появление при скролле */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Тонкая сетка фона */
+    .grid-mask {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 50%, transparent 100%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- HEADER -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#070709]/75 backdrop-blur-xl border-b border-white/[0.06]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 group">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-400 text-zinc-950 text-xs font-extrabold flex items-center justify-center shadow-[0_0_20px_rgba(99,102,241,0.4)] group-hover:scale-105 transition">
+          СГ
+        </span>
+        <div class="leading-tight">
+          <div class="font-bold text-sm text-white tracking-tight">Степан Гартман</div>
+          <div class="font-mono-code text-[10px] text-zinc-500">web & interactive</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
+        <a href="#demos" class="hover:text-white transition">Проекты</a>
+        <a href="#pricing" class="hover:text-white transition">Форматы</a>
+        <a href="#process" class="hover:text-white transition">Этапы</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://t.me/Stepanije" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-1.5 bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition">
+          <span>Telegram</span>
+          <span>↗</span>
+        </a>
+        <a href="https://vk.com/rain3r" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-1.5 bg-white hover:bg-zinc-200 active:scale-[0.98] text-zinc-950 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition">
+          <span>ВК</span>
+          <span class="text-zinc-500">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO С ИНТЕРАКТИВНЫМ CANVAS -->
+    <section class="relative min-h-[88vh] flex items-center pt-24 pb-16 overflow-hidden border-b border-white/[0.06]">
+      <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-60"></canvas>
+      <div class="grid-mask absolute inset-0 pointer-events-none"></div>
+      <div class="absolute top-[-15%] left-1/2 -translate-x-1/2 w-[700px] h-[380px] bg-indigo-600/20 blur-[130px] rounded-full pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 w-full">
+        <div class="inline-flex items-center gap-2.5 bg-white/[0.04] border border-white/[0.1] backdrop-blur-md rounded-full px-4 py-1.5 text-xs font-medium text-zinc-300 mb-7">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          <span>Открыт к новым проектам · запуск за 2–4 дня</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-tight leading-[1.04] max-w-4xl">
+          Создаю <span class="text-gradient">интерактивные сайты</span>, которые продают за вас
+        </h1>
+
+        <p class="mt-6 text-base sm:text-xl text-zinc-400 leading-relaxed max-w-2xl">
+          Не шаблонные конструкторы, а быстрый кастомный код: калькуляторы, визуальные сборщики заказов, витрины «До / После» и системы перехвата отзывов.
+        </p>
+
+        <div class="mt-9 flex flex-col sm:flex-row sm:items-center gap-3.5">
+          <a href="#demos"
+             class="inline-flex items-center justify-center gap-2.5 bg-indigo-500 hover:bg-indigo-400 active:scale-[0.98] text-white font-bold text-sm sm:text-base px-7 py-4 rounded-2xl shadow-[0_0_35px_rgba(99,102,241,0.35)] transition">
+            <span>Смотреть живые проекты</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+            </svg>
+          </a>
+          <a href="#contact"
+             class="inline-flex items-center justify-center bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-white font-semibold text-sm sm:text-base px-7 py-4 rounded-2xl transition">
+            Обсудить задачу
+          </a>
+        </div>
+
+        <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 pt-8 border-t border-white/[0.08]">
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white">0 ₽/мес</div>
+            <div class="text-xs text-zinc-500 mt-1">Без подписок на Tilda и Taplink</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white">&lt; 0.5 сек</div>
+            <div class="text-xs text-zinc-500 mt-1">Мгновенная загрузка с 4G</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white">100%</div>
+            <div class="text-xs text-zinc-500 mt-1">Адаптация под смартфоны</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white">Без риска</div>
+            <div class="text-xs text-zinc-500 mt-1">Оплата после проверки демо</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПОРТФОЛИО (BENTO GRID) -->
+    <section id="demos" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <div class="font-mono-code text-xs uppercase tracking-[0.2em] text-indigo-400">// Портфолио</div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-2">
+              Живые интерактивные демо
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-zinc-400 max-w-md">
+            Откройте любой проект — всё кликабельно и работает прямо в браузере. Любую механику адаптирую под вашу нишу.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- 01: РЕМОНТ -->
+          <a href="./tochka-remonta/" target="_blank" rel="noopener"
+             class="spotlight-card tilt-card reveal group rounded-3xl p-6 flex flex-col justify-between gap-6 overflow-hidden">
+            <div class="relative z-10 h-52 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-white/[0.06] p-5 flex flex-col justify-between overflow-hidden">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-code text-[10px] uppercase tracking-wider bg-blue-500/15 text-blue-300 border border-blue-400/20 px-2.5 py-1 rounded-full">
+                  Калькулятор услуг
+                </span>
+                <span class="text-xs font-bold text-amber-400">★ 4.9</span>
+              </div>
+              <div class="space-y-2.5 my-auto">
+                <div class="flex items-center justify-between bg-white/[0.04] border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-xs group-hover:translate-x-1 transition">
+                  <span class="font-medium text-zinc-200">Замена дисплея iPhone</span>
+                  <span class="font-bold text-blue-400">4 500 ₽</span>
+                </div>
+                <div class="flex items-center justify-between bg-blue-600 text-white rounded-xl px-3.5 py-2.5 text-xs shadow-lg shadow-blue-600/20">
+                  <span class="font-semibold">Расчёт стоимости онлайн</span>
+                  <span class="font-bold">30 мин →</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 flex-1 flex flex-col justify-between gap-5">
+              <div>
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-white group-hover:text-blue-400 transition">
+                    Точка Ремонта
+                  </h3>
+                  <span class="font-mono-code text-xs text-zinc-600">01</span>
+                </div>
+                <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+                  Лендинг сервисного центра с интерактивным калькулятором цены и отзывами. Закрывает вопрос «сколько стоит» ещё до звонка.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-white/[0.06]">
+                <span class="text-xs text-zinc-500">Сервисы · Клининг · Мастера</span>
+                <span class="text-sm font-bold text-white inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
+                  <span>Открыть</span>
+                  <span class="text-indigo-400">→</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 02: ДЕТЕЙЛИНГ -->
+          <a href="./detailing/" target="_blank" rel="noopener"
+             class="spotlight-card tilt-card reveal group rounded-3xl p-6 flex flex-col justify-between gap-6 overflow-hidden">
+            <div class="relative z-10 h-52 rounded-2xl bg-zinc-950 border border-white/[0.06] p-5 flex flex-col justify-between overflow-hidden">
+              <div class="absolute inset-y-0 left-1/2 w-0.5 bg-amber-400/90 shadow-[0_0_15px_rgba(251,191,36,0.7)]"></div>
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-amber-400 text-zinc-950 text-xs font-extrabold flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                ↔
+              </div>
+              <div class="flex items-center justify-between relative z-10">
+                <span class="font-mono-code text-[10px] uppercase tracking-wider bg-zinc-900 text-zinc-300 border border-white/10 px-2.5 py-1 rounded-md">До</span>
+                <span class="font-mono-code text-[10px] uppercase tracking-wider bg-amber-400 text-zinc-950 font-bold px-2.5 py-1 rounded-md">После</span>
+              </div>
+              <div class="flex items-center justify-between text-xs text-zinc-400 relative z-10">
+                <span>Седан · Кроссовер · SUV</span>
+                <span class="text-amber-400 font-semibold">Шторка + Тарифы</span>
+              </div>
+            </div>
+
+            <div class="relative z-10 flex-1 flex flex-col justify-between gap-5">
+              <div>
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-white group-hover:text-amber-400 transition">
+                    Грань Детейлинг
+                  </h3>
+                  <span class="font-mono-code text-xs text-zinc-600">02</span>
+                </div>
+                <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+                  Премиальный сайт с интерактивным сравнением «До / После» на реальных фото и автоматическим пересчётом цен под класс авто.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-white/[0.06]">
+                <span class="text-xs text-zinc-500">Авто · Химчистка · Реставрация</span>
+                <span class="text-sm font-bold text-white inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
+                  <span>Открыть</span>
+                  <span class="text-amber-400">→</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 03: БАРБЕР -->
+          <a href="./barbershop/" target="_blank" rel="noopener"
+             class="spotlight-card tilt-card reveal group rounded-3xl p-6 flex flex-col justify-between gap-6 overflow-hidden">
+            <div class="relative z-10 h-52 rounded-2xl bg-[#161513] border border-[#C8A97E]/20 p-5 flex flex-col justify-between overflow-hidden">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-code text-[10px] uppercase tracking-[0.18em] text-[#C8A97E]">Private Grooming</span>
+                <span class="text-[11px] font-semibold text-zinc-400">QR-визитка</span>
+              </div>
+              <div class="bg-[#0C0B0A] border border-white/[0.08] rounded-2xl p-4 text-center">
+                <div class="text-[11px] text-zinc-400 mb-1">Умный перехватчик отзывов</div>
+                <div class="text-lg tracking-[0.25em] text-[#C8A97E]">★★★★★</div>
+                <div class="text-[10px] text-zinc-500 mt-1.5">4–5★ → на 2ГИС · 1–3★ → жалоба в личку</div>
+              </div>
+            </div>
+
+            <div class="relative z-10 flex-1 flex flex-col justify-between gap-5">
+              <div>
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-white group-hover:text-[#C8A97E] transition">
+                    Визитка барбера + Фильтр отзывов
+                  </h3>
+                  <span class="font-mono-code text-xs text-zinc-600">03</span>
+                </div>
+                <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+                  Журнальная мобильная визитка вместо Taplink. Защищает рейтинг на картах: довольных ведёт на 2ГИС, а негатив перехватывает.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-white/[0.06]">
+                <span class="text-xs text-zinc-500">Барберы · Бьюти · Массаж · Мойки</span>
+                <span class="text-sm font-bold text-white inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
+                  <span>Открыть</span>
+                  <span class="text-[#C8A97E]">→</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 04: КОНДИТЕР -->
+          <a href="./conditer/" target="_blank" rel="noopener"
+             class="spotlight-card tilt-card reveal group rounded-3xl p-6 flex flex-col justify-between gap-6 overflow-hidden">
+            <div class="relative z-10 h-52 rounded-2xl bg-gradient-to-br from-[#1C1615] to-[#120F0E] border border-[#D7A89E]/20 p-5 flex items-center justify-between gap-5 overflow-hidden">
+              <div class="w-32 h-32 rounded-full bg-[#F4D4D4] border-4 border-white/80 shadow-[0_0_30px_rgba(244,212,212,0.2)] flex items-center justify-center text-center p-3 shrink-0 group-hover:scale-105 group-hover:rotate-3 transition duration-500">
+                <span class="text-xs font-extrabold text-[#4A352F] leading-tight">С днём рождения!</span>
+              </div>
+              <div class="flex-1 space-y-2.5">
+                <span class="font-mono-code text-[10px] uppercase tracking-wider text-[#D7A89E]">2D-конструктор</span>
+                <div class="flex gap-2">
+                  <span class="w-4 h-4 rounded-full bg-[#FFF8F0]"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#F4D4D4] ring-2 ring-white"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#DCE8D5]"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#383432] border border-white/20"></span>
+                </div>
+                <div class="text-xs text-zinc-400 leading-snug">
+                  Живое превью цвета крема, декора и надписи прямо в браузере
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 flex-1 flex flex-col justify-between gap-5">
+              <div>
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-white group-hover:text-[#D7A89E] transition">
+                    Конструктор бенто-тортов
+                  </h3>
+                  <span class="font-mono-code text-xs text-zinc-600">04</span>
+                </div>
+                <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+                  Интерактивный сборщик заказа в реальном времени: клиент выбирает размер, начинку, цвет, декор и сразу видит свой торт.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-white/[0.06]">
+                <span class="text-xs text-zinc-500">Кондитеры · Подарки · Флористика</span>
+                <span class="text-sm font-bold text-white inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
+                  <span>Открыть</span>
+                  <span class="text-[#D7A89E]">→</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ФОРМАТЫ И ЦЕНЫ -->
+    <section id="pricing" class="py-20 sm:py-28 border-t border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-12 reveal">
+          <div class="font-mono-code text-xs uppercase tracking-[0.2em] text-indigo-400">// Форматы</div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-2">
+            Прозрачная стоимость
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="spotlight-card reveal rounded-3xl p-7 flex flex-col justify-between gap-8">
+            <div class="relative z-10">
+              <div class="font-mono-code text-xs text-zinc-500 uppercase">Для частников</div>
+              <h3 class="text-xl font-extrabold text-white mt-1.5">Мобильная визитка</h3>
+              <div class="mt-4 text-3xl sm:text-4xl font-extrabold text-white">от 4 000 ₽</div>
+              <div class="text-xs text-zinc-500 mt-1">Срок: 1–2 дня</div>
+              <ul class="mt-6 space-y-3 text-sm text-zinc-300">
+                <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Прайс, контакты и быстрые кнопки</li>
+                <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Встроенный перехватчик отзывов</li>
+                <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">✓</span> QR-код для печати в кабинет</li>
+              </ul>
+            </div>
+            <a href="https://vk.com/rain3r" target="_blank" rel="noopener"
+               class="relative z-10 w-full text-center bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] text-white font-semibold text-sm py-3.5 rounded-xl transition">
+              Заказать визитку
+            </a>
+          </div>
+
+          <div class="spotlight-card reveal rounded-3xl p-7 flex flex-col justify-between gap-8 border-indigo-500/40 bg-indigo-950/20">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-code text-xs text-indigo-300 uppercase">Популярное</span>
+                <span class="text-[11px] font-bold bg-indigo-500 text-white px-2.5 py-0.5 rounded-full">Хит</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-white mt-1.5">Лендинг с интерактивом</h3>
+              <div class="mt-4 text-3xl sm:text-4xl font-extrabold text-white">от 8 000 ₽</div>
+              <div class="text-xs text-zinc-400 mt-1">Срок: 2–3 дня</div>
+              <ul class="mt-6 space-y-3 text-sm text-zinc-200">
+                <li class="flex gap-2.5"><span class="text-indigo-400 font-bold">✓</span> Калькулятор или слайдер «До / После»</li>
+                <li class="flex gap-2.5"><span class="text-indigo-400 font-bold">✓</span> Заявки сразу на почту или в ВК</li>
+                <li class="flex gap-2.5"><span class="text-indigo-400 font-bold">✓</span> Помощь с доменом и хостингом в РФ</li>
+              </ul>
+            </div>
+            <a href="https://vk.com/rain3r" target="_blank" rel="noopener"
+               class="relative z-10 w-full text-center bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm py-3.5 rounded-xl shadow-[0_0_25px_rgba(99,102,241,0.3)] transition">
+              Обсудить лендинг
+            </a>
+          </div>
+
+          <div class="spotlight-card reveal rounded-3xl p-7 flex flex-col justify-between gap-8">
+            <div class="relative z-10">
+              <div class="font-mono-code text-xs text-zinc-500 uppercase">Под задачу</div>
+              <h3 class="text-xl font-extrabold text-white mt-1.5">Конструктор / Веб-сервис</h3>
+              <div class="mt-4 text-3xl sm:text-4xl font-extrabold text-white">от 10 000 ₽</div>
+              <div class="text-xs text-zinc-500 mt-1">Срок: 3–5 дней</div>
+              <ul class="mt-6 space-y-3 text-sm text-zinc-300">
+                <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Живое визуальное превью товара</li>
+                <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Сложная логика расчёта и опций</li>
+                <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">✓</span> Нестандартный дизайн и анимации</li>
+              </ul>
+            </div>
+            <a href="https://vk.com/rain3r" target="_blank" rel="noopener"
+               class="relative z-10 w-full text-center bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] text-white font-semibold text-sm py-3.5 rounded-xl transition">
+              Обсудить проект
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭТАПЫ РАБОТЫ -->
+    <section id="process" class="py-20 sm:py-28 border-t border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-12 reveal">
+          <div class="font-mono-code text-xs uppercase tracking-[0.2em] text-indigo-400">// Процесс</div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-2">
+            Как мы работаем
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="spotlight-card reveal rounded-2xl p-6">
+            <div class="font-mono-code text-xs font-bold text-indigo-400">01 / Бриф</div>
+            <h3 class="font-bold text-white text-lg mt-2">Материалы</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+              Скидываете прайс, адрес и пару фото в ВК. Никаких анкет на 10 страниц.
+            </p>
+          </div>
+          <div class="spotlight-card reveal rounded-2xl p-6">
+            <div class="font-mono-code text-xs font-bold text-indigo-400">02 / Прототип</div>
+            <h3 class="font-bold text-white text-lg mt-2">Тестовая ссылка</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+              За 1–2 дня собираю рабочий сайт и кидаю вам ссылку, чтобы потыкать с телефона.
+            </p>
+          </div>
+          <div class="spotlight-card reveal rounded-2xl p-6">
+            <div class="font-mono-code text-xs font-bold text-indigo-400">03 / Проверка</div>
+            <h3 class="font-bold text-white text-lg mt-2">Правки и оплата</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+              Докручиваем детали. Оплачиваете только после того, как видите готовый результат.
+            </p>
+          </div>
+          <div class="spotlight-card reveal rounded-2xl p-6">
+            <div class="font-mono-code text-xs font-bold text-indigo-400">04 / Релиз</div>
+            <h3 class="font-bold text-white text-lg mt-2">Запуск</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+              Переношу сайт на ваш домен, включаю HTTPS и заявки. Все доступы у вас.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section id="contact" class="pb-20 sm:pb-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="spotlight-card reveal rounded-[32px] p-8 sm:p-14 overflow-hidden relative">
+          <div class="absolute -right-24 -bottom-24 w-80 h-80 bg-indigo-600/20 blur-[100px] rounded-full pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div class="max-w-xl">
+              <div class="font-mono-code text-xs uppercase tracking-[0.2em] text-emerald-400">// На связи</div>
+              <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-2 leading-tight">
+                Готовы обсудить ваш проект?
+              </h2>
+              <p class="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
+                Напишите в ВКонтакте, чем вы занимаетесь — предложу подходящий формат, покажу релевантный пример и назову точный срок.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3 min-w-[260px]">
+              <a href="https://t.me/Stepanije" target="_blank" rel="noopener"
+                 class="inline-flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-400 active:scale-[0.98] text-zinc-950 font-extrabold text-sm py-4 px-6 rounded-2xl shadow-[0_0_25px_rgba(14,165,233,0.25)] transition">
+                <span>Написать в Telegram (@Stepanije)</span>
+                <span>↗</span>
+              </a>
+              <a href="https://vk.com/rain3r" target="_blank" rel="noopener"
+                 class="inline-flex items-center justify-center gap-2 bg-white hover:bg-zinc-200 active:scale-[0.98] text-zinc-950 font-extrabold text-sm py-4 px-6 rounded-2xl transition">
+                <span>Написать ВКонтакте (@rain3r)</span>
+                <span>↗</span>
+              </a>
+              <a href="tel:+79965002666"
+                 class="inline-flex items-center justify-center gap-2 bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-white font-bold text-sm py-4 px-6 rounded-2xl transition">
+                <span>+7 (996) 500-26-66</span>
+              </a>
+              <button type="button" id="copy-phone"
+                class="text-xs font-medium text-zinc-400 hover:text-white py-2 transition cursor-pointer">
+                Скопировать номер телефона
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/[0.06] py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-zinc-500">
+      <div>© 2026 Степан Гартман · Разработка сайтов для бизнеса</div>
+      <div class="font-mono-code">Официально · Чеки для ИП и ООО</div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-emerald-500 text-zinc-950 font-bold text-xs sm:text-sm px-5 py-3 rounded-full shadow-xl opacity-0 translate-y-4 pointer-events-none transition duration-300">
+    Номер +7 (996) 500-26-66 скопирован!
+  </div>
+
+  <script>
+    // 1. Интерактивный Canvas в Hero
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles = [];
+    const mouse = { x: null, y: null, radius: 140 };
+
+    function resize() {
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+      const count = Math.min(Math.floor((width * height) / 16000), 75);
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.6 + 0.8
+      }));
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(165, 180, 252, 0.55)';
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 115) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 115) * 0.22})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+
+        if (mouse.x !== null) {
+          const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+          if (mDist < mouse.radius) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(52, 211, 153, ${(1 - mDist / mouse.radius) * 0.35})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    resize();
+    animate();
+
+    // 2. Spotlight и 3D-наклон на карточках
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+        if (!isTouch && card.classList.contains('tilt-card')) {
+          const rotateX = ((y / rect.height) - 0.5) * -5;
+          const rotateY = ((x / rect.width) - 0.5) * 5;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        }
+      });
+
+      card.addEventListener('mouseleave', () => {
+        if (!isTouch && card.classList.contains('tilt-card')) {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+        }
+      });
+    });
+
+    // 3. Появление блоков при скролле
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 4. Копирование телефона + Toast
+    const copyBtn = document.getElementById('copy-phone');
+    const toast = document.getElementById('toast');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('+79965002666').then(() => {
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2200);
+      });
+    });
+  </script>
+</body>
+</html>
